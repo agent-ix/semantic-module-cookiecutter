@@ -15,7 +15,7 @@
   "files": [
     "manifest.yaml",
     "schemas/",
-    "skeletons/",
+    "templates/",
 {%- if cookiecutter.module_kind in ("artifact", "mixed") %}
     "mappings.yaml",
     "examples/",

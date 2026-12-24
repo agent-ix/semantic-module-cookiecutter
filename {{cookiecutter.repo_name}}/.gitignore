@@ -19,7 +19,7 @@ report.json
 # Filament tool then discovers as a second module.
 /manifest.yaml
 /schemas/
-/skeletons/
+/templates/
 /mappings.yaml
 /examples/
 *.tgz

@@ -17,16 +17,16 @@ kinds:
   - quire-clause
 
 golden_records:
-  source_identity: "ix://{{ cookiecutter.org }}/{{ cookiecutter.repo_name }}/skeletons"
-  path_prefix: {{ cookiecutter.package_name }}/skeletons
+  source_identity: "ix://{{ cookiecutter.org }}/{{ cookiecutter.repo_name }}/templates"
+  path_prefix: {{ cookiecutter.package_name }}/templates
   serialization: "sorted keys, two-space indent, trailing newline"
 
 models:
 {%- if cookiecutter.module_kind in ("artifact", "mixed") %}
   Note:
     schema: schemas/Note.json
-    skeleton: skeletons/note.md
-    alternate: skeletons/note.sysml.md
+    template: templates/note.md
+    alternate: templates/note.sysml.md
     example: examples/Note.record.json
     authority: markdown
     round_trip: derived
@@ -55,8 +55,8 @@ models:
 {%- if cookiecutter.module_kind == "mixed" %}
   Element:
     schema: schemas/Element.json
-    skeleton: skeletons/element.md
-    alternate: skeletons/element.sysml.md
+    template: templates/element.md
+    alternate: templates/element.sysml.md
     example: examples/Element.record.json
     authority: markdown
     round_trip: derived

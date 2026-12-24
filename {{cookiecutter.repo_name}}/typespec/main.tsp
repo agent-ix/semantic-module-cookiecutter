@@ -19,7 +19,7 @@ using AgentIx.Semantic.Core;
  * REPLACE THE MODELS BELOW. They are a working example of the shape, not a
  * vocabulary: `Element` and `Note` demonstrate a closed record with a required
  * identity field and an open one with typed properties. Your module's types go
- * here, and `manifest.yaml`, the skeletons and the fixtures follow them.
+ * here, and `manifest.yaml`, the templates and the fixtures follow them.
  */
 @jsonSchema("https://schemas.agent-ix.org/{{ cookiecutter.org }}/{{ cookiecutter.repo_name }}/")
 namespace {{ cookiecutter.org.split('-') | map('capitalize') | join('') }}.{{ cookiecutter.package_name.split('_') | map('capitalize') | join('') }};

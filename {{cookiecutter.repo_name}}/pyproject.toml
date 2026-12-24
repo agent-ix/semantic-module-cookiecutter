@@ -18,7 +18,7 @@ packages = [{ include = "{{ cookiecutter.package_name }}" }]
 include = [
     { path = "{{ cookiecutter.package_name }}/manifest.yaml", format = ["sdist", "wheel"] },
     { path = "{{ cookiecutter.package_name }}/schemas/*.json", format = ["sdist", "wheel"] },
-    { path = "{{ cookiecutter.package_name }}/skeletons/*.md", format = ["sdist", "wheel"] },
+    { path = "{{ cookiecutter.package_name }}/templates/*.md", format = ["sdist", "wheel"] },
 {%- if cookiecutter.module_kind in ("artifact", "mixed") %}
     { path = "{{ cookiecutter.package_name }}/mappings.yaml", format = ["sdist", "wheel"] },
     { path = "{{ cookiecutter.package_name }}/examples/*.record.json", format = ["sdist", "wheel"] },

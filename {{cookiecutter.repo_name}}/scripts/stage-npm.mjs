@@ -37,7 +37,7 @@ if (!existsSync(join(root, inner, "manifest.yaml"))) {
 const PAYLOAD = [
   "manifest.yaml",
   "schemas",
-  "skeletons",
+  "templates",
 {%- if cookiecutter.module_kind in ("artifact", "mixed") %}
   "mappings.yaml",
   "examples",
