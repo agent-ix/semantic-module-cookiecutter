@@ -32,14 +32,14 @@ OBJECT_ONLY_GOLDENS = (
     os.path.join(PACKAGE_NAME, "examples", "Element.record.json"),
 )
 
-OBJECT_ONLY_SKELETONS = (
-    os.path.join(PACKAGE_NAME, "skeletons", "element.md"),
-    os.path.join(PACKAGE_NAME, "skeletons", "element.sysml.md"),
+OBJECT_ONLY_TEMPLATES = (
+    os.path.join(PACKAGE_NAME, "templates", "element.md"),
+    os.path.join(PACKAGE_NAME, "templates", "element.sysml.md"),
 )
 
-ARTIFACT_ONLY_SKELETONS = (
-    os.path.join(PACKAGE_NAME, "skeletons", "note.md"),
-    os.path.join(PACKAGE_NAME, "skeletons", "note.sysml.md"),
+ARTIFACT_ONLY_TEMPLATES = (
+    os.path.join(PACKAGE_NAME, "templates", "note.md"),
+    os.path.join(PACKAGE_NAME, "templates", "note.sysml.md"),
 )
 
 OBJECT_ONLY_FIXTURES = (
@@ -75,10 +75,10 @@ def main():
     drop = []
     if MODULE_KIND == "object":
         drop.extend(ARTIFACT_ONLY)
-        drop.extend(ARTIFACT_ONLY_SKELETONS)
+        drop.extend(ARTIFACT_ONLY_TEMPLATES)
         drop.extend(ARTIFACT_ONLY_FIXTURES)
     elif MODULE_KIND == "artifact":
-        drop.extend(OBJECT_ONLY_SKELETONS)
+        drop.extend(OBJECT_ONLY_TEMPLATES)
         drop.extend(OBJECT_ONLY_FIXTURES)
         drop.extend(OBJECT_ONLY_GOLDENS)
     else:

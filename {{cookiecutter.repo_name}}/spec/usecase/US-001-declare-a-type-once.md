@@ -13,13 +13,13 @@ relationships:
 
 **As a** maintainer of {{ cookiecutter.repo_name }}
 **I want** to declare each type's fields, relations, operations and invariants once, in one source
-**So that** the emitted schema, the authoring skeleton and the validator agree without my keeping three copies in step by hand.
+**So that** the emitted schema, the authoring template and the validator agree without my keeping three copies in step by hand.
 
 ## Context
 
 The module's structural source is `typespec/main.tsp`. Everything under
 `{{ cookiecutter.package_name }}/schemas/` is produced from it, and the manifest
-references those files by path. The authoring skeletons show the Markdown forms
+references those files by path. The authoring templates show the Markdown forms
 that populate a declaration, and the fixtures show what is refused.
 
 ## Acceptance Examples (Illustrative)
@@ -32,7 +32,7 @@ that populate a declaration, and the fixtures show what is refused.
 
 ### US-001-EX-2: The two authoring forms agree
 
-- **Given** a skeleton with a typed `## Properties` table and its `sysml`-fence alternate
+- **Given** a template with a typed `## Properties` table and its `sysml`-fence alternate
 - **When** both are extracted
 - **Then** the two declarations are identical
 

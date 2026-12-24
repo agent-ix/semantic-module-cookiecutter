@@ -32,7 +32,7 @@ identity.
 | ID | Criteria | Validation |
 |----|----------|------------|
 | StR-001-VC-1 | Every exported type carries an emitted schema referenced by path, and no exported type carries an inline placeholder contract. | Test |
-| StR-001-VC-2 | A declaration extracted from an authoring skeleton validates against that type's emitted schema. | Test |
+| StR-001-VC-2 | A declaration extracted from an authoring template validates against that type's emitted schema. | Test |
 
 ## Stakeholders
 

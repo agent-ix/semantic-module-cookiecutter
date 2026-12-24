@@ -22,7 +22,7 @@ fields, never two blocks in one document.
 2. Add or edit the type's entry in `{{ cookiecutter.package_name }}/manifest.yaml`
    — `data_schema` with `schema:`, plus the
    `body_extraction` locators — and add it to `semantic.exports`.
-3. Add the skeleton pair under `{{ cookiecutter.package_name }}/skeletons/`.
+3. Add the template pair under `{{ cookiecutter.package_name }}/templates/`.
 4. Add one negative fixture per failure mode the schema refuses, each with a
    distinct `expect` and a `because`.
 5. Run `make schemas`, then `make gate`.

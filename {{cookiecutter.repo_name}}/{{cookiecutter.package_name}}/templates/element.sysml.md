@@ -4,7 +4,7 @@ title: "Shipment"
 type: element
 object: element
 ---
-<!-- element authoring skeleton, alternate Properties form. Declares exactly the
+<!-- element authoring template, alternate Properties form. Declares exactly the
      same fields as element.md, authored as one ```sysml``` fence instead of the
      typed table. Both forms extract to the same declarations.
      One artifact carries ONE form; the alternate is a separate file, never a

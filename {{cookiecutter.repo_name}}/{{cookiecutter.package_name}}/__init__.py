@@ -1,6 +1,6 @@
 """{{ cookiecutter.description }}
 
-The package exists so the module payload — manifest, emitted schemas, skeletons —
+The package exists so the module payload — manifest, emitted schemas, templates —
 ships in a Python distribution as well as an npm one. It carries no logic: the
 module is data, and the tools that read it live elsewhere.
 """

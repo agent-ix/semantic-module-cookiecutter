@@ -3,7 +3,7 @@ id: note-001
 title: "Handover Note"
 type: note
 ---
-<!-- note authoring skeleton, alternate Properties form. Declares exactly the
+<!-- note authoring template, alternate Properties form. Declares exactly the
      same fields as note.md, authored as one ```sysml``` fence instead of the
      typed table. One artifact carries ONE form; the alternate is a separate
      file, never a second block in the same document. -->
