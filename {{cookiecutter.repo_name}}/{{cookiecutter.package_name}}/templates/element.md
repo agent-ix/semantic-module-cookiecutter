@@ -4,7 +4,7 @@ title: "Shipment"
 type: element
 object: element
 ---
-<!-- element authoring skeleton ({{ cookiecutter.repo_name }}). Fill every
+<!-- element authoring template ({{ cookiecutter.repo_name }}). Fill every
      section with substantive content. Contract (the manifest's body_extraction
      asserts it, and `make test` proves it):
      - Frontmatter MUST carry id, title, type: element, object: element.

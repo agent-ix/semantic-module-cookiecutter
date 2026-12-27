@@ -29,7 +29,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACKAGE_ROOT = REPO_ROOT / "{{ cookiecutter.package_name }}"
 MANIFEST_PATH = PACKAGE_ROOT / "manifest.yaml"
 SCHEMAS_DIR = PACKAGE_ROOT / "schemas"
-SKELETONS_DIR = PACKAGE_ROOT / "skeletons"
+TEMPLATES_DIR = PACKAGE_ROOT / "templates"
 NEGATIVE_DIR = REPO_ROOT / "tests" / "fixtures" / "negative"
 LEGACY_DIR = REPO_ROOT / "tests" / "fixtures" / "legacy"
 
@@ -147,8 +147,8 @@ def schemas_dir() -> pathlib.Path:
 
 
 @pytest.fixture(scope="session")
-def skeletons_dir() -> pathlib.Path:
-    return SKELETONS_DIR
+def templates_dir() -> pathlib.Path:
+    return TEMPLATES_DIR
 
 
 @pytest.fixture(scope="session")
@@ -201,8 +201,8 @@ def semantic_module(semantic_block: dict[str, Any]) -> dict[str, Any]:
 
 
 @pytest.fixture(scope="session")
-def skeletons() -> list[pathlib.Path]:
-    return sorted(SKELETONS_DIR.glob("*.md"))
+def templates() -> list[pathlib.Path]:
+    return sorted(TEMPLATES_DIR.glob("*.md"))
 
 
 @pytest.fixture(scope="session")

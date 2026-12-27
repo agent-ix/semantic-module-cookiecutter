@@ -1,4 +1,4 @@
-"""The skeletons demonstrate the mappings, and the fixtures prove they are enforced.
+"""The templates demonstrate the mappings, and the fixtures prove they are enforced.
 
 The rows that consult the engine take the `quire_engine` fixture, which FAILS —
 never skips — when the wheel is absent.
@@ -79,10 +79,10 @@ def errors_of(record: dict) -> list[dict]:
 
 
 @pytest.mark.trace("FR-003-AC-1")
-def test_every_export_has_a_skeleton_in_the_typed_table_form(exports, skeletons_dir):
+def test_every_export_has_a_template_in_the_typed_table_form(exports, templates_dir):
     for name in exports:
-        path = skeletons_dir / f"{name}.md"
-        assert path.is_file(), f"{name} has no authoring skeleton"
+        path = templates_dir / f"{name}.md"
+        assert path.is_file(), f"{name} has no authoring template"
         section = properties_section(path.read_text())
         assert (
             TABLE_HEADER in section
@@ -91,12 +91,12 @@ def test_every_export_has_a_skeleton_in_the_typed_table_form(exports, skeletons_
 
 
 @pytest.mark.trace("FR-003-AC-2")
-def test_every_skeleton_has_a_sysml_alternate_declaring_the_same_fields(
-    exports, skeletons_dir
+def test_every_template_has_a_sysml_alternate_declaring_the_same_fields(
+    exports, templates_dir
 ):
     for name in exports:
-        table = properties_section((skeletons_dir / f"{name}.md").read_text())
-        fence = properties_section((skeletons_dir / f"{name}.sysml.md").read_text())
+        table = properties_section((templates_dir / f"{name}.md").read_text())
+        fence = properties_section((templates_dir / f"{name}.sysml.md").read_text())
         from_table = [(row[0], row[1], row[2]) for row in table_rows(table)]
         assert from_table == sysml_fields(fence), (
             f"{name}.md and {name}.sysml.md declare different fields; the two forms "
@@ -105,8 +105,8 @@ def test_every_skeleton_has_a_sysml_alternate_declaring_the_same_fields(
 
 
 @pytest.mark.trace("FR-003-AC-3")
-def test_every_skeleton_carries_a_quire_clause_under_its_own_heading(skeletons_dir):
-    for path in sorted(skeletons_dir.glob("*.md")):
+def test_every_template_carries_a_quire_clause_under_its_own_heading(templates_dir):
+    for path in sorted(templates_dir.glob("*.md")):
         clauses = re.findall(
             r"^### (\w+)\n\n```quire\n(.*?)```", path.read_text(), re.S | re.M
         )
@@ -116,8 +116,8 @@ def test_every_skeleton_carries_a_quire_clause_under_its_own_heading(skeletons_d
 
 
 @pytest.mark.trace("FR-003-AC-4")
-def test_no_skeleton_carries_a_placeholder_body(skeletons_dir):
-    for path in sorted(skeletons_dir.glob("*.md")):
+def test_no_template_carries_a_placeholder_body(templates_dir):
+    for path in sorted(templates_dir.glob("*.md")):
         body = re.sub(r"<!--.*?-->", "", path.read_text(), flags=re.S)
         for token in PLACEHOLDERS:
             assert token.lower() not in body.lower(), f"{path.name} carries {token!r}"
@@ -168,10 +168,10 @@ def test_every_legacy_fixture_uses_the_pre_contract_form(legacy_fixtures, helper
 
 
 @pytest.mark.trace("FR-003-AC-8")
-def test_every_skeleton_frontmatter_names_a_declared_type(
-    skeletons_dir, exports, helpers
+def test_every_template_frontmatter_names_a_declared_type(
+    templates_dir, exports, helpers
 ):
-    for path in sorted(skeletons_dir.glob("*.md")):
+    for path in sorted(templates_dir.glob("*.md")):
         front = helpers.frontmatter(path.read_text())
         assert front["type"] in set(exports), (
             f"{path.name} declares type {front['type']!r}, which the manifest does "
@@ -181,17 +181,17 @@ def test_every_skeleton_frontmatter_names_a_declared_type(
 
 
 @pytest.mark.trace("FR-003-AC-9")
-def test_every_skeleton_extracts_and_validates_against_its_emitted_schema(
-    semantic_module, schema_registry, quire_engine, skeletons_dir, exports, model_of
+def test_every_template_extracts_and_validates_against_its_emitted_schema(
+    semantic_module, schema_registry, quire_engine, templates_dir, exports, model_of
 ):
-    """The engine extracts each skeleton, and the record validates.
+    """The engine extracts each template, and the record validates.
 
     This is the row the whole suite exists for: the only one that proves the
     Markdown, the manifest locators and the emitted schema agree. It fails
     loudly without the engine rather than reporting green.
     """
     for name in exports:
-        path = skeletons_dir / f"{name}.md"
+        path = templates_dir / f"{name}.md"
         record = extract(quire_engine, semantic_module, path)
         assert not errors_of(record), f"{path.name}: {errors_of(record)}"
         schema_registry(model_of[name]).validate(declaration_of(record))
@@ -231,12 +231,12 @@ def test_every_negative_fixture_is_actually_refused(
 
 @pytest.mark.trace("FR-003-AC-10")
 def test_the_two_property_forms_extract_to_the_same_fields(
-    semantic_module, quire_engine, skeletons_dir, exports
+    semantic_module, quire_engine, templates_dir, exports
 ):
     for name in exports:
-        table = extract(quire_engine, semantic_module, skeletons_dir / f"{name}.md")
+        table = extract(quire_engine, semantic_module, templates_dir / f"{name}.md")
         fence = extract(
-            quire_engine, semantic_module, skeletons_dir / f"{name}.sysml.md"
+            quire_engine, semantic_module, templates_dir / f"{name}.sysml.md"
         )
         assert table["fields"] == fence["fields"], (
             f"{name}.md and {name}.sysml.md extract to different declarations; "
@@ -271,7 +271,7 @@ def mapped_models(mappings) -> dict:
 
 
 @pytest.mark.trace("FR-003-AC-12")
-def test_every_mapped_model_names_a_schema_a_skeleton_and_a_golden(
+def test_every_mapped_model_names_a_schema_a_template_and_a_golden(
     mappings, package_root, model_of, exports
 ):
     models = mapped_models(mappings)
@@ -279,27 +279,27 @@ def test_every_mapped_model_names_a_schema_a_skeleton_and_a_golden(
         assert models, "mappings.yaml declares no models"
     for name, mapping in models.items():
         assert name in model_of.values(), f"{name} is mapped but not exported"
-        for key in ("schema", "skeleton", "example"):
+        for key in ("schema", "template", "example"):
             path = package_root / mapping[key]
             assert path.is_file(), f"{name}.{key} names {mapping[key]}, which is absent"
         assert mapping["authority"] == "markdown"
 
 
 @pytest.mark.trace("FR-003-AC-13")
-def test_every_golden_record_matches_what_its_skeleton_extracts_to(
+def test_every_golden_record_matches_what_its_template_extracts_to(
     mappings, package_root, semantic_module, quire_engine
 ):
     import json
 
     for name, mapping in mapped_models(mappings).items():
-        skeleton = package_root / mapping["skeleton"]
+        template = package_root / mapping["template"]
         golden = package_root / mapping["example"]
-        record = declaration_of(extract(quire_engine, semantic_module, skeleton))
+        record = declaration_of(extract(quire_engine, semantic_module, template))
         expected = json.loads(golden.read_text())
         assert record == expected, (
-            f"{mapping['example']} no longer matches what {mapping['skeleton']} "
+            f"{mapping['example']} no longer matches what {mapping['template']} "
             "extracts to. Regenerate the golden deliberately, in the commit that "
-            "changed the skeleton or the mapping — never to make this row pass."
+            "changed the template or the mapping — never to make this row pass."
         )
 
 

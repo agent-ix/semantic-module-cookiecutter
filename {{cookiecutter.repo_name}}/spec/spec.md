@@ -21,7 +21,7 @@ security_critical: false
 This document specifies **{{ cookiecutter.repo_name }}**, a Quire semantic
 module. It states what the repository itself must carry and guarantee: one
 declaration schema per exported type, a manifest that declares the
-semantic-module contract at version 1.0.0, authoring skeletons in the mapped
+semantic-module contract at version 1.0.0, authoring templates in the mapped
 Markdown forms, fixtures that exercise every refusal, and a verification suite
 that fails rather than skips. Quoin installs the module, Quire validates
 artifacts against it, and the shared compiler reads its emitted schemas; all
@@ -33,7 +33,7 @@ three must be able to read one declaration rather than three descriptions of it.
 
 - The `semantic` manifest block and the `{schema}` reference for every exported type.
 - The TypeSpec source and the deterministic emit pipeline that produces the schemas.
-- One authoring skeleton per exported type in the typed-table form, its `sysml` alternate, and its `quire` invariants.
+- One authoring template per exported type in the typed-table form, its `sysml` alternate, and its `quire` invariants.
 - One negative fixture per failure mode the schemas refuse, and a legacy-form fixture.
 - The verification suite and the repository gate.
 - The public {{ cookiecutter.license }} packaging surfaces, Python and npm.
@@ -52,7 +52,7 @@ three must be able to read one declaration rather than three descriptions of it.
 A Filament module is data, not a program. This repository holds a TypeSpec source
 describing each exported type's declaration record, the JSON Schemas emitted from
 it, a manifest binding each type to its schema by path, and the
-Markdown skeletons that show how an artifact populates one. Nothing here runs at
+Markdown templates that show how an artifact populates one. Nothing here runs at
 a consumer's request; everything here is read.
 
 The one moving part is the emit pipeline: `make schemas` compiles the TypeSpec
@@ -65,7 +65,7 @@ pipeline is the reason a schema URL names exactly one immutable byte sequence.
 - **Quoin**, which installs this module into a local catalog and rejects a manifest it cannot read.
 - **Quire**, which validates artifacts against the declarations this module contributes.
 - **The shared compiler**, which reads the emitted schemas when it generates packages.
-- **Artifact authors**, who follow the skeletons.
+- **Artifact authors**, who follow the templates.
 - **This module's maintainer**, who replaces the worked examples with real types.
 
 ## Requirements Architecture

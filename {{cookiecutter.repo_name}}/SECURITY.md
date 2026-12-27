@@ -12,7 +12,7 @@ been triaged.
 
 ## What this repository is
 
-A Filament module: declaration schemas, authoring skeletons and extraction
+A Filament module: declaration schemas, authoring templates and extraction
 mappings. It carries **no runtime, no network client, and no credential**. The
 realistic security surface is therefore supply-chain rather than execution:
 

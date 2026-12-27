@@ -12,7 +12,7 @@ through OIDC Trusted Publishing. No token is stored here.
 
 **Dry-run first.** Run `make pack` locally and inspect the tarball: its root must
 be the module root — `manifest.yaml` at the top, with `schemas/` and
-`skeletons/` beside it — because that is how a Filament tool discovers a module.
+`templates/` beside it — because that is how a Filament tool discovers a module.
 
 ## 2. Add it to the Quoin default catalog
 

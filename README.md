@@ -2,7 +2,7 @@
 
 A [cookiecutter](https://cookiecutter.readthedocs.io/) template for agent-ix
 semantic-module repositories: a manifest with a `semantic:` block, a TypeSpec
-skeleton, schema emission, spec, tests and a Makefile gate.
+template, schema emission, spec, tests and a Makefile gate.
 
 ```sh
 cookiecutter gh:agent-ix/semantic-module-cookiecutter

@@ -9,7 +9,7 @@
 # models used as `@contains` predicates must stay open — a sealed marker matches
 # nothing, because the field it is meant to recognise also carries a name and a
 # type. Sealing globally made every identity check fail, silently, in a way that
-# reads as a broken skeleton.
+# reads as a broken template.
 emit:
   - "@typespec/json-schema"
 options:

@@ -3,7 +3,7 @@ id: note-001
 title: "Handover Note"
 type: note
 ---
-<!-- note authoring skeleton ({{ cookiecutter.repo_name }}). Fill every section
+<!-- note authoring template ({{ cookiecutter.repo_name }}). Fill every section
      with substantive content. Contract (the manifest's body_extraction asserts
      it, and `make test` proves it):
      - Frontmatter MUST carry id, title, type: note.

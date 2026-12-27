@@ -3,7 +3,7 @@
 {{ cookiecutter.description }}
 
 A Quire **semantic module**: it contributes typed declaration schemas, authoring
-skeletons and extraction mappings to the Filament catalog. Quoin installs it,
+templates and extraction mappings to the Filament catalog. Quoin installs it,
 Quire validates artifacts against it, and the shared compiler reads its emitted
 JSON Schemas.
 
@@ -22,7 +22,7 @@ Licensed **{{ cookiecutter.license }}**. See [LICENSE](./LICENSE).
 
 These are the template's worked examples, not this module's vocabulary. Replace
 them: edit `typespec/main.tsp`, `{{ cookiecutter.package_name }}/manifest.yaml`
-and the skeletons together, then run `make schemas`.
+and the templates together, then run `make schemas`.
 
 ## The contract this module carries
 

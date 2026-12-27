@@ -1,7 +1,7 @@
 # Agent guide — {{ cookiecutter.repo_name }}
 
 A Quire semantic module. It is **data**: declaration schemas, authoring
-skeletons, extraction mappings. There is no runtime here.
+templates, extraction mappings. There is no runtime here.
 
 ## Always use the Makefile
 
@@ -26,7 +26,7 @@ skeletons, extraction mappings. There is no runtime here.
 | --- | --- |
 | `typespec/main.tsp` | The structural source. Everything under `schemas/` derives from it. |
 | `{{ cookiecutter.package_name }}/manifest.yaml` | The module manifest and its `semantic` block. |
-| `{{ cookiecutter.package_name }}/skeletons/` | One authoring skeleton per type, plus its `sysml` alternate. |
+| `{{ cookiecutter.package_name }}/templates/` | One authoring template per type, plus its `sysml` alternate. |
 | `tests/fixtures/negative/` | One fixture per failure mode, each with a distinct `expect`. |
 | `tests/fixtures/legacy/` | The pre-contract authoring form, accepted at `warning`. |
 | `spec/` | This repository's own requirements and acceptance criteria. |
