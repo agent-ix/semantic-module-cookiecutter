@@ -6,10 +6,17 @@ the steps, so the next person does not have to reconstruct them.
 ## 1. Publish the package
 
 Tag `vX.Y.Z` and dispatch `.github/workflows/release-npm.yml`. It delegates to
-the organization's shared reusable workflow and publishes
-`@{{ cookiecutter.org }}/{{ cookiecutter.repo_name }}` to the internal npm. For a
-public module, pick `npmjs` for that run: it publishes to the public npm registry
+the organization's shared reusable workflow and publishes the package to the
+internal npm, under the scope in your organization's `INTERNAL_NPM_SCOPE`
+variable. The registry comes from `INTERNAL_NPM_REGISTRY`. Set both to your own
+values first. For a public module, pick `npmjs` for that run: it publishes
+`@{{ cookiecutter.org }}/{{ cookiecutter.repo_name }}` to the public npm registry
 through OIDC Trusted Publishing, and a public version can't be taken back.
+{%- if cookiecutter.internal_npm_registry %}
+
+`publishConfig.registry` in `package.json` keeps this module off public npm: a
+release to `npmjs` fails while it is there. Remove it to make the module public.
+{%- endif %}
 
 **Dry-run first.** Dispatch the workflow with `dry_run` ticked. Then run
 `make pack` locally and inspect the tarball: its root must be the module root —

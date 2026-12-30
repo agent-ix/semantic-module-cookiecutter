@@ -15,6 +15,7 @@
   "license": "AGPL-3.0-or-later",
   "generated_targets": "json-schema,markdown",
   "imported_modules": "",
+  "internal_npm_registry": "",
   "nav_category_slug": "example",
   "nav_category_label": "Example",
   "nav_category_icon": "Boxes",
