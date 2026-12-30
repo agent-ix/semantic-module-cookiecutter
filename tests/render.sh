@@ -73,4 +73,18 @@ if cookiecutter --no-input -o "$out/bad" "$here" license=MIT >/dev/null 2>&1; th
   echo "FAIL: non-AGPL license was accepted" >&2; exit 1
 fi
 [ -z "$(find "$out/bad" -type f 2>/dev/null)" ] || { echo "FAIL: refused render wrote files" >&2; exit 1; }
+if cookiecutter --no-input -o "$out/bad" "$here" internal_npm_registry=http://npm.example.org >/dev/null 2>&1; then
+  echo "FAIL: a registry without https was accepted" >&2; exit 1
+fi
 echo "ok refusal"
+
+# The private registry is the user's own: absent unless they name one, and no
+# organization's address is built in.
+if grep -rn 'npm\.pkg\.dev' "$out/object" --exclude-dir=node_modules; then
+  echo "FAIL: a rendered module names a registry nobody chose" >&2; exit 1
+fi
+[ "$(jq 'has("publishConfig")' "$out/object/spec-objects-example/package.json")" = false ]
+registry=https://us-west1-npm.pkg.dev/example/packages/
+cookiecutter --no-input -o "$out/private" "$here" internal_npm_registry="$registry" >/dev/null
+[ "$(jq -r .publishConfig.registry "$out/private/spec-objects-example/package.json")" = "$registry" ]
+echo "ok registry"

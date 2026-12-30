@@ -19,6 +19,7 @@ LICENSE = "{{ cookiecutter.license }}"
 VERSION = "{{ cookiecutter.version }}"
 GENERATED_TARGETS = "{{ cookiecutter.generated_targets }}"
 IMPORTED_MODULES = "{{ cookiecutter.imported_modules }}"
+INTERNAL_NPM_REGISTRY = "{{ cookiecutter.internal_npm_registry }}"
 NAV_CATEGORY_ORDER = "{{ cookiecutter.nav_category_order }}"
 
 # The only target with a working emitter today. Everything else is declared and
@@ -39,6 +40,7 @@ PY_IDENT = re.compile(r"^[a-z][a-z0-9_]*$")
 # must match: no leading zeros, optional prerelease and build suffixes.
 EXACT_SEMVER = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?"
 IMPORT_REF = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*@" + EXACT_SEMVER + "$")
+NPM_REGISTRY = re.compile(r"^https://[a-z0-9.-]+(?:/[A-Za-z0-9._-]+)*/?$")
 
 
 def fail(message):
@@ -80,6 +82,12 @@ def main():
 
     if not SEMVER.match(VERSION):
         fail("version %r is not an exact semantic version." % VERSION)
+
+    if INTERNAL_NPM_REGISTRY and not NPM_REGISTRY.match(INTERNAL_NPM_REGISTRY):
+        fail(
+            "internal_npm_registry %r is not an https address. Use your own "
+            "private npm registry, or leave it empty." % INTERNAL_NPM_REGISTRY
+        )
 
     if not NAV_CATEGORY_ORDER.isdigit():
         fail(

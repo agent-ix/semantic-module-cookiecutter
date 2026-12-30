@@ -27,9 +27,11 @@
     "prepack": "node scripts/stage-npm.mjs",
     "postpack": "node scripts/stage-npm.mjs --clean"
   },
+{%- if cookiecutter.internal_npm_registry %}
   "publishConfig": {
-    "registry": "https://us-west1-npm.pkg.dev/agent-ix/internal-npm/"
+    "registry": "{{ cookiecutter.internal_npm_registry }}"
   },
+{%- endif %}
   "repository": {
     "type": "git",
     "url": "git+https://github.com/{{ cookiecutter.org }}/{{ cookiecutter.repo_name }}.git"
