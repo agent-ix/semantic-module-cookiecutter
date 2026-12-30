@@ -7,12 +7,14 @@ the steps, so the next person does not have to reconstruct them.
 
 Tag `vX.Y.Z` and dispatch `.github/workflows/release-npm.yml`. It delegates to
 the organization's shared reusable workflow and publishes
-`@{{ cookiecutter.org }}/{{ cookiecutter.repo_name }}` to the public npm registry
-through OIDC Trusted Publishing. No token is stored here.
+`@{{ cookiecutter.org }}/{{ cookiecutter.repo_name }}` to the internal npm. For a
+public module, pick `npmjs` for that run: it publishes to the public npm registry
+through OIDC Trusted Publishing, and a public version can't be taken back.
 
-**Dry-run first.** Run `make pack` locally and inspect the tarball: its root must
-be the module root — `manifest.yaml` at the top, with `schemas/` and
-`templates/` beside it — because that is how a Filament tool discovers a module.
+**Dry-run first.** Dispatch the workflow with `dry_run` ticked. Then run
+`make pack` locally and inspect the tarball: its root must be the module root —
+`manifest.yaml` at the top, with `schemas/` and `templates/` beside it — because
+that is how a Filament tool discovers a module.
 
 ## 2. Add it to the Quoin default catalog
 

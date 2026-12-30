@@ -32,6 +32,10 @@ check_kind() { # kind "extra cookiecutter args" expected-schemas...
       --exclude-dir=node_modules --exclude-dir=.github --exclude=LICENSE; then
     echo "FAIL $kind: unrendered template syntax" >&2; exit 1
   fi
+  # A new module releases to the internal npm; npmjs is picked by hand.
+  grep -q '^        default: internal$' "$repo/.github/workflows/release-npm.yml" \
+    && ! grep -q 'registry.npmjs.org' "$repo/package.json" \
+    || { echo "FAIL $kind: releases don't default to the internal npm" >&2; exit 1; }
   if [ "${SKIP_NPM:-}" != 1 ]; then
     (cd "$repo" && npm install --no-audit --no-fund >/dev/null \
       && node scripts/emit-schemas.mjs \

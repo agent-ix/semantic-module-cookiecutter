@@ -28,8 +28,7 @@
     "postpack": "node scripts/stage-npm.mjs --clean"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/",
-    "access": "public"
+    "registry": "https://us-west1-npm.pkg.dev/agent-ix/internal-npm/"
   },
   "repository": {
     "type": "git",
